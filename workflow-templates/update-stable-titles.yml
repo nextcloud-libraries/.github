@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   update-pr-title:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-slim"') }}
     permissions:
       pull-requests: write
       contents: read
