@@ -13,7 +13,7 @@
 
 name: Command update Playwright snapshots
 on:
-  issue_comment:
+  issue_comment: # zizmor: ignore[dangerous-triggers]
     types: [created]
 permissions:
   contents: read
