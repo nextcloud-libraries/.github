@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   init:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-slim"') }}
 
     # On pull requests and if the comment starts with `/l10n-update`
     if: github.event.issue.pull_request != '' && startsWith(github.event.comment.body, '/l10n-update')
@@ -42,7 +42,7 @@ jobs:
         id: comment-branch
 
   process:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST || '"ubuntu-latest"') }}
     needs: init
 
     steps:
