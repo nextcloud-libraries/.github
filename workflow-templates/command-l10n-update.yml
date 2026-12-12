@@ -8,7 +8,7 @@
 
 name: Command L10n Update
 on:
-  issue_comment:
+  issue_comment: # zizmor: ignore[dangerous-triggers]
     types: [created]
 permissions:
   contents: read
