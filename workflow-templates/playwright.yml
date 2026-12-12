@@ -53,6 +53,9 @@ jobs:
     - name: Install Playwright browsers
       run: npx playwright install --with-deps
 
+    - name: Wait for the Nextcloud image
+      wait: server-image
+
     - name: Run Playwright tests
       run: npm run test:component -- --shard='${{ matrix.shardIndex }}/${{ matrix.shardTotal }}'
 
