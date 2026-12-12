@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   check-ai-trailers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Collect PR commit messages
         id: collect
